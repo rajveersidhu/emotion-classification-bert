@@ -1,0 +1,124 @@
+{
+  "trainExamples": 5095,
+  "validation": {
+    "examples": 1891,
+    "accuracy": 0.84082,
+    "macroF1": 0.65715,
+    "majorityBaseline": 0.84188,
+    "labels": [
+      "Happy",
+      "Sad",
+      "Angry",
+      "Neutral"
+    ],
+    "matrix": [
+      [
+        83,
+        2,
+        0,
+        21
+      ],
+      [
+        6,
+        52,
+        3,
+        23
+      ],
+      [
+        0,
+        4,
+        71,
+        34
+      ],
+      [
+        42,
+        46,
+        120,
+        1384
+      ]
+    ],
+    "byLabel": [
+      {
+        "label": "Happy",
+        "f1": 0.70042,
+        "examples": 106
+      },
+      {
+        "label": "Sad",
+        "f1": 0.55319,
+        "examples": 84
+      },
+      {
+        "label": "Angry",
+        "f1": 0.46865,
+        "examples": 109
+      },
+      {
+        "label": "Neutral",
+        "f1": 0.90635,
+        "examples": 1592
+      }
+    ]
+  },
+  "test": {
+    "examples": 1932,
+    "accuracy": 0.84886,
+    "macroF1": 0.67171,
+    "majorityBaseline": 0.83126,
+    "labels": [
+      "Happy",
+      "Sad",
+      "Angry",
+      "Neutral"
+    ],
+    "matrix": [
+      [
+        75,
+        3,
+        1,
+        14
+      ],
+      [
+        7,
+        63,
+        7,
+        25
+      ],
+      [
+        1,
+        4,
+        82,
+        44
+      ],
+      [
+        44,
+        50,
+        92,
+        1420
+      ]
+    ],
+    "byLabel": [
+      {
+        "label": "Happy",
+        "f1": 0.68182,
+        "examples": 93
+      },
+      {
+        "label": "Sad",
+        "f1": 0.56757,
+        "examples": 102
+      },
+      {
+        "label": "Angry",
+        "f1": 0.52396,
+        "examples": 131
+      },
+      {
+        "label": "Neutral",
+        "f1": 0.91348,
+        "examples": 1606
+      }
+    ]
+  },
+  "maxTokens": 64
+}

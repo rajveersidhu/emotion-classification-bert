@@ -2,18 +2,27 @@
 
 [Open the standalone classifier](https://rajveersidhu.github.io/emotion-classification-bert/).
 
-Enter a short English sentence or choose an example to explore four labels: Happy, Sad, Angry, and Neutral. The app runs a fine-tuned, quantized BERT model in a browser worker and shows the model’s scores for every label. The text stays on the device. After the first download, predictions reuse the model in the open page.
+Explore how a compact BERT model scores short English text across Happy, Sad, Angry, and Neutral. The model runs in a browser worker. The site downloads the model on the first analysis and keeps your text in the browser.
 
-## Run independently
+## Run locally
 
-Use `python3 -m http.server 8000 --bind 127.0.0.1 --directory docs` and open `http://127.0.0.1:8000/`. The runtime, trained model, and vocabulary ship with the app. The browser requires WebAssembly and Web Workers.
-
-The held-out test set contains 1,932 examples. The published model scored 82.0% accuracy and 0.65 macro F1. Neutral makes up 83.1% of the test set, so the app reports macro F1, each label’s F1, and the always-neutral accuracy baseline. See the [training and evaluation notes](docs/emotion-model/README.md) for the data split, export, and reproducibility instructions.
-
-The CLI uses the same shipped checkpoint. Install `requirements-inference.txt` with Python 3.11–3.13, then run:
+From the repository root, start a local server and open [port 8000](http://127.0.0.1:8000/).
 
 ```sh
-python src/predict.py --scores "I finally finished the project and I'm so happy with how it turned out!"
+python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 ```
 
-The earlier training scripts and notebook are preserved in `src/` and `notebooks/`. The standalone model is trained with `docs/emotion-model/train.py`.
+The command-line interface loads the same exported model. Install the inference dependencies in a Python virtual environment, then try a sentence.
+
+```sh
+python -m pip install -r requirements-inference.txt
+python src/predict.py --scores "I'm so happy! We got the news today and I've been smiling ever since."
+```
+
+## Evaluation
+
+The published int8 ONNX model achieved 0.67 macro F1 and 84.9% accuracy on 1,932 held-out GoEmotions comments. Always predicting Neutral achieves 83.1% accuracy on this split. F1 was 0.68 for Happy, 0.57 for Sad, 0.52 for Angry, and 0.91 for Neutral.
+
+The model recognizes four categories of English text and scores the first 62 WordPiece tokens. It can misread sarcasm, mixed emotions, and context that the text does not provide. See the [model documentation](docs/emotion-model/README.md) for the training and export process and the [evaluation data](docs/emotion-model/evaluation.json) for the full results.
+
+The earlier training scripts and notebook remain available in `src/` and `notebooks/`.

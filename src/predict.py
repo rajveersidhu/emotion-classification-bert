@@ -16,7 +16,10 @@ def onnx_model(directory):
     tokenizer = BertWordPieceTokenizer(str(directory / "vocab.txt"), lowercase=True)
     tokenizer.enable_truncation(max_length=64)
     tokenizer.enable_padding(length=64)
-    session = InferenceSession(str(directory / "emotion.onnx"), providers=["CPUExecutionProvider"])
+    model_file = directory / "model.onnx"
+    if not model_file.is_file():
+        model_file = directory / "emotion.onnx"
+    session = InferenceSession(str(model_file), providers=["CPUExecutionProvider"])
     return tokenizer, session
 
 
@@ -27,7 +30,7 @@ def score_emotions(text, model_path=None):
     if not text.strip():
         raise ValueError("Enter some English text to classify.")
 
-    if (directory / "emotion.onnx").is_file():
+    if (directory / "model.onnx").is_file() or (directory / "emotion.onnx").is_file():
         tokenizer, session = onnx_model(directory)
         encoded = tokenizer.encode(text)
         logits = session.run(["logits"], {
@@ -45,7 +48,7 @@ def score_emotions(text, model_path=None):
         with torch.inference_mode():
             logits = model(**encoding).logits[0].numpy()
     else:
-        raise FileNotFoundError(f"Could not find {directory / 'emotion.onnx'}.")
+        raise FileNotFoundError(f"Could not find {directory / 'model.onnx'}.")
 
     weights = np.exp(logits - np.max(logits))
     return dict(zip(LABELS, map(float, weights / weights.sum())))
