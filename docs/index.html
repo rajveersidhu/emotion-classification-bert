@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Run a compact BERT model in your browser to explore four-way text emotion classification.">
+  <title>Emotion Classification with BERT · Rajveer Sidhu</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="canonical" href="https://rajveersidhu.github.io/emotion-classification-bert/">
+  <link rel="stylesheet" href="app.css">
+  <script src="emotion.js" defer></script>
+</head>
+<body class="emotion">
+  <header><div class="wrap">
+    <a href="https://rajveersidhu.github.io/#software">← Software projects</a>
+    <a href="https://github.com/rajveersidhu/emotion-classification-bert">Source on GitHub ↗</a>
+  </div></header>
+  <main class="wrap">
+    <div class="intro">
+      <h1>Emotion Classification with BERT</h1>
+      <p>Run a compact BERT model on short English text and compare its scores for happy, sad, angry, and neutral. The browser downloads the model on the first run. Your text stays on this device.</p>
+    </div>
+    <div class="workspace">
+      <section class="panel flow" aria-labelledby="text-heading">
+        <h2 id="text-heading">Try a sentence</h2>
+        <form class="flow" id="classify">
+          <label class="label">Text to classify<textarea id="emotion-input" rows="5" maxlength="600" required>I finally finished the project and I'm so happy with how it turned out!</textarea></label>
+          <div class="actions">
+            <button class="primary" id="classify-button">Classify text</button>
+          </div>
+        </form>
+        <div class="actions" aria-label="Example sentences">
+          <button type="button" data-example="I finally finished the project and I'm so happy with how it turned out!">Happy example</button>
+          <button type="button" data-example="I miss my dog so much. I still cry every time I see his old bed.">Sad example</button>
+          <button type="button" data-example="I'm furious that they ignored my complaint again. This is ridiculous.">Angry example</button>
+          <button type="button" data-example="The meeting starts at three on Tuesday.">Neutral example</button>
+        </div>
+        <p id="model-status" class="small muted" role="status"></p>
+      </section>
+      <div class="flow">
+        <section class="panel flow" aria-labelledby="scores-heading">
+          <h2 id="scores-heading">Model scores</h2>
+          <p id="empty-scores" class="small muted">Classify a sentence to see the results.</p>
+          <div class="flow" id="scores" hidden>
+            <div><p class="small muted">Highest score</p><h3 class="prediction" id="prediction"></h3></div>
+            <dl class="bars" id="score-bars"></dl>
+            <p class="small muted" id="truncation" hidden>The model used the first 62 WordPiece tokens.</p>
+          </div>
+        </section>
+        <section class="panel flow" aria-labelledby="evaluation-heading">
+          <h2 id="evaluation-heading">Model evaluation</h2>
+          <div id="evaluation-stats" hidden>
+            <dl class="stats">
+              <div><dt>Accuracy</dt><dd id="accuracy"></dd></div>
+              <div><dt>Macro F1</dt><dd id="macro-f1"></dd></div>
+              <div><dt>Test texts</dt><dd id="test-count"></dd></div>
+            </dl>
+          </div>
+          <p class="small muted">This demo fine-tunes Google’s two-layer uncased BERT on single-label GoEmotions examples. The evaluation uses a separate test split. Scores reflect the model’s reading of the text and can miss sarcasm or context.</p>
+          <details class="small" id="model-notes" hidden>
+            <summary>Per-label results and training</summary>
+            <ul class="label-results" id="label-results"></ul>
+            <p class="muted" id="baseline"></p>
+            <p>F1 balances precision and recall. Macro F1 gives each label equal weight.</p>
+            <p><a href="https://github.com/google-research/google-research/tree/master/goemotions">GoEmotions dataset ↗</a> · <a href="emotion-model/train.py" download>Download training script</a></p>
+          </details>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

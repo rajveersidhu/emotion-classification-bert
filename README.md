@@ -1,104 +1,19 @@
-# AI-Based Emotion Classification Using BERT
+# Emotion Classification with BERT
 
-## Overview
+[Open the standalone classifier](https://rajveersidhu.github.io/emotion-classification-bert/).
 
-This project implements a **BERT-based emotion classification model** to analyze and classify text into four emotions: **Happy, Sad, Angry, and Neutral**. The model leverages **transformer-based deep learning** to detect emotions from textual input.
+Enter a short English sentence or choose an example to explore four labels: Happy, Sad, Angry, and Neutral. The app runs a fine-tuned, quantized BERT model in a browser worker and shows the model’s scores for every label. The text stays on the device. After the first download, predictions reuse the model in the open page.
 
-## Features
+## Run independently
 
-- Fine-tuned **BERT** model for emotion detection.
-- Trained using **PyTorch & Hugging Face Transformers**.
-- Processes text input and classifies it into **four emotion categories**.
-- Supports **real-time emotion prediction**.
+Use `python3 -m http.server 8000 --bind 127.0.0.1 --directory docs` and open `http://127.0.0.1:8000/`. The runtime, trained model, and vocabulary ship with the app. The browser requires WebAssembly and Web Workers.
 
-## Dataset
+The held-out test set contains 1,932 examples. The published model scored 82.0% accuracy and 0.65 macro F1. Neutral makes up 83.1% of the test set, so the app reports macro F1, each label’s F1, and the always-neutral accuracy baseline. See the [training and evaluation notes](docs/emotion-model/README.md) for the data split, export, and reproducibility instructions.
 
-- Uses a labeled dataset (`emotion_dataset.csv`) with text samples and emotion labels.
-- The dataset is preprocessed using **tokenization and padding** before training.
+The CLI uses the same shipped checkpoint. Install `requirements-inference.txt` with Python 3.11–3.13, then run:
 
-## Model Architecture
-
-- **BERT-base-uncased** from Hugging Face as the backbone model.
-- **Fine-tuned classification head** for emotion classification.
-- Optimized using **Adam optimizer & cross-entropy loss**.
-
-## Installation
-
-Clone the repository and install dependencies:
-
-```bash
-# Clone the repo
-git clone https://github.com/rajveersidhu/emotion-classification-bert.git
-cd emotion-classification-bert
-
-# Install dependencies
-pip install -r requirements.txt
+```sh
+python src/predict.py --scores "I finally finished the project and I'm so happy with how it turned out!"
 ```
 
-## Training the Model
-
-To train the BERT model, run:
-
-```bash
-python src/train.py
-```
-
-## Evaluating the Model
-
-To evaluate the trained model on validation data:
-
-```bash
-python src/evaluate.py
-```
-
-## Real-Time Emotion Classification
-
-To classify text in real-time:
-
-```bash
-python src/predict.py "I am feeling amazing today!"
-```
-
-**Output:** `Emotion: Happy`
-
-## Dependencies
-
-Install required libraries:
-
-```bash
-pip install torch transformers scikit-learn pandas numpy
-```
-
-## Folder Structure
-
-```
-├── data/
-│   ├── emotion_dataset.csv
-├── models/
-│   ├── emotion_model/
-├── src/
-│   ├── dataset.py
-│   ├── train.py
-│   ├── evaluate.py
-│   ├── predict.py
-├── notebooks/
-│   ├── emotion_classification.ipynb
-├── requirements.txt
-├── README.md
-└── .gitignore
-```
-
-## Future Enhancements
-
-- Deploy model using **Flask or FastAPI**.
-- Train with a **larger emotion dataset**.
-- Improve model performance using **hyperparameter tuning**.
-
-## Contributors
-
-- **Rajveer Sidhu** ([GitHub](https://github.com/rajveersidhu))
-
-## License
-
-This project is licensed under the **MIT License**.
-
+The earlier training scripts and notebook are preserved in `src/` and `notebooks/`. The standalone model is trained with `docs/emotion-model/train.py`.
